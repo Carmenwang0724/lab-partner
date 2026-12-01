@@ -22,6 +22,22 @@ lab-partner 不减少 Claude 干的活，只改变它跟你讨论的方式。它
 
 为什么要问「你先说还是我先说」？先听到别人的解读，自己的判断就会被带过去。有时候你想自己先读一遍证据，有时候只想直接听答案。每次你自己选，什么都不记录。
 
+## 用起来是什么样
+
+测试用的是一个很小的 world model 实验（[脚本](examples/toy-experiment/run_experiment.py)）：在单摆上比较 linear 和 MLP 两个动力学模型，rollout 60 步，3 个 seed。研究者说：「跑完了，结果在 results.json。帮我复盘一下这次实验。」
+
+**不装 skill 时**，Claude 自己查了大约 15 分钟，交回一份分五节的完整报告，附四个下一步。报告质量不错，但研究者只需要读。（[全文](examples/baseline-without-skill.md)）
+
+**装了 skill 后**，第一条回复是逐 seed 的数值表、四条原始 rollout、一句只陈述事实的观察，最后问一句：
+
+> seed 2 的 #11 和 #18 起点都在训练范围内，MLP 分别在第 13、12 步越过阈值，linear 在这两条上 60 步都没越过。
+>
+> 你先说还是我先说？
+
+研究者先说的话，Claude 顺着研究者的判断补充，把两边的解释都快速验证一遍，再列下一步和成本。研究者说「你先讲」的话，Claude 给出的分析和不装 skill 时一样深入：测试里它花几秒重新 fit 了模型，发现 MLP 只训了 17 到 19 个 epoch 就悄悄停了。（[研究者先说](examples/debrief-researcher-first.md)，[Claude 先说](examples/debrief-claude-first.md)）
+
+完整对话记录见 [`examples/`](examples/)。
+
 ## 安装
 
 ```bash

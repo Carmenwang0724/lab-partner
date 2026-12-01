@@ -22,6 +22,24 @@ lab-partner keeps Claude doing the work, but changes how it talks to you about i
 
 Why "you first, or me first?" Hearing an expert's reading first anchors yours. Some days you want to practice reading the evidence cold; some days you just want the answer. You choose each time, and nothing is recorded.
 
+## What it looks like
+
+A tiny world-model experiment ([script](examples/toy-experiment/run_experiment.py)): linear vs MLP dynamics models on a pendulum, 60-step rollouts, 3 seeds. The researcher types "Ran it, results are in results.json. Debrief this with me." (in Chinese, so Claude replies in Chinese).
+
+**Without the skill**, Claude investigates on its own for about 15 minutes and returns a five-section finished report with four next steps. It is a good report. The researcher's only job is to read it. ([full output](examples/baseline-without-skill.md))
+
+**With the skill**, the first reply is a per-seed table, four raw rollouts (start state, error at steps 10 and 60, step where error first crossed 1.0), one observation stated as a fact, and one question:
+
+> seed 2 的 #11 和 #18 起点都在训练范围内，MLP 分别在第 13、12 步越过阈值，linear 在这两条上 60 步都没越过。
+>
+> 你先说还是我先说？
+>
+> *(Seed 2's rollouts 11 and 18 start inside the training range. The MLP crosses the threshold at steps 13 and 12; linear never does. You first, or me first?)*
+
+If the researcher goes first, Claude responds to their reading, runs quick checks on both views, and lists next steps with costs. If they say "you go first", Claude's read is as thorough as the no-skill report: in testing it re-fit the models in seconds and found that the MLPs had silently stopped training after 17 to 19 epochs. ([researcher first](examples/debrief-researcher-first.md), [Claude first](examples/debrief-claude-first.md))
+
+Full transcripts: [`examples/`](examples/)
+
 ## Install
 
 ```bash
@@ -46,6 +64,7 @@ references/lineage.md       sourcing rules and map shape
 references/taste.md
 references/craft.md
 references/field-notes.md
+examples/                   real outputs from testing
 ```
 
 ## License
