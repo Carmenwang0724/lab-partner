@@ -7,6 +7,7 @@ Real outputs recorded while testing the skill in Claude Code, November 2026. Eac
 | [`debrief-claude-first.md`](debrief-claude-first.md) | debrief, researcher says "you go first", then saves a field note | Chinese |
 | [`debrief-researcher-first.md`](debrief-researcher-first.md) | debrief, researcher gives their read first | Chinese |
 | [`baseline-without-skill.md`](baseline-without-skill.md) | the same debrief request with the skill not loaded | Chinese |
+| [`lineage.md`](lineage.md) | lineage | English |
 
 ## The toy experiment
 
