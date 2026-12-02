@@ -9,6 +9,7 @@ Real outputs recorded while testing the skill in Claude Code, November 2026. Eac
 | [`baseline-without-skill.md`](baseline-without-skill.md) | the same debrief request with the skill not loaded | Chinese |
 | [`lineage.md`](lineage.md) | lineage | English |
 | [`taste.md`](taste.md) | taste | Chinese |
+| [`craft.md`](craft.md) | craft | English |
 
 ## The toy experiment
 
