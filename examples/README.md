@@ -8,6 +8,7 @@ Real outputs recorded while testing the skill in Claude Code, November 2026. Eac
 | [`debrief-researcher-first.md`](debrief-researcher-first.md) | debrief, researcher gives their read first | Chinese |
 | [`baseline-without-skill.md`](baseline-without-skill.md) | the same debrief request with the skill not loaded | Chinese |
 | [`lineage.md`](lineage.md) | lineage | English |
+| [`taste.md`](taste.md) | taste | Chinese |
 
 ## The toy experiment
 
