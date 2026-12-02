@@ -24,6 +24,16 @@ Why "you first, or me first?" Hearing an expert's reading first anchors yours. S
 
 ## What it looks like
 
+### Lineage
+
+Asked "lineage: diffusion policies for robot manipulation. Who's pushing this and how did we get here?", Claude searched the web, opened the sources, and came back with a timeline from Implicit BC (2021) through Diffusion Policy (Chi et al., RSS 2023) to TRI's Large Behavior Models (2025), four active groups and what each optimizes for, three open fights, and two papers to read first. Every claim carries a link. One of the open fights:
+
+> *Distribution or iteration?* Chi et al. lead with multimodality. [OpenVLA-OFT](https://arxiv.org/abs/2502.19645) (RSS 2025) gets 95.3% on LIBERO with L1 regression vs 95.4% with a diffusion head, at far lower latency. [Much Ado](https://arxiv.org/abs/2512.01809) traces the gain to supervised iterative steps plus some noise, not to multimodality. [He et al.](https://arxiv.org/abs/2505.05787) (ICLR 2026) argue that with little data, Diffusion Policy acts as a lookup table over training chunks.
+
+We spot-checked four of the most error-prone claims against the sources; all four held up. ([full output](examples/lineage.md))
+
+### Debrief, with and without the skill
+
 A tiny world-model experiment ([script](examples/toy-experiment/run_experiment.py)): linear vs MLP dynamics models on a pendulum, 60-step rollouts, 3 seeds. The researcher types "Ran it, results are in results.json. Debrief this with me." (in Chinese, so Claude replies in Chinese).
 
 **Without the skill**, Claude investigates on its own for about 15 minutes and returns a five-section finished report with four next steps. It is a good report. The researcher's only job is to read it. ([full output](examples/baseline-without-skill.md))
@@ -38,7 +48,7 @@ A tiny world-model experiment ([script](examples/toy-experiment/run_experiment.p
 
 If the researcher goes first, Claude responds to their reading, runs quick checks on both views, and lists next steps with costs. If they say "you go first", Claude's read is as thorough as the no-skill report: in testing it re-fit the models in seconds and found that the MLPs had silently stopped training after 17 to 19 epochs. ([researcher first](examples/debrief-researcher-first.md), [Claude first](examples/debrief-claude-first.md))
 
-Full transcripts: [`examples/`](examples/)
+More, including taste and craft: [`examples/`](examples/)
 
 ## Install
 

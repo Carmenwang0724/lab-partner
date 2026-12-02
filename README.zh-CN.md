@@ -36,7 +36,7 @@ lab-partner 不减少 Claude 干的活，只改变它跟你讨论的方式。它
 
 研究者先说的话，Claude 顺着研究者的判断补充，把两边的解释都快速验证一遍，再列下一步和成本。研究者说「你先讲」的话，Claude 给出的分析和不装 skill 时一样深入：测试里它花几秒重新 fit 了模型，发现 MLP 只训了 17 到 19 个 epoch 就悄悄停了。（[研究者先说](examples/debrief-researcher-first.md)，[Claude 先说](examples/debrief-claude-first.md)）
 
-完整对话记录见 [`examples/`](examples/)。
+lineage、taste、craft 的例子见 [`examples/`](examples/)。
 
 ## 安装
 
